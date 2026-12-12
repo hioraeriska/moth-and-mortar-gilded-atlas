@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth and Mortar: The Gilded Wax Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <header id="masthead">
+    <div id="titleBlock">
+      <h1>Moth <span class="amp">and</span> Mortar</h1>
+      <p id="subtitle">THE GILDED WAX ATLAS &middot; five chambers, one candle, no map but the one you burn</p>
+    </div>
+    <div id="chamberCard">
+      <div id="chamberKicker">CHAMBER I OF V</div>
+      <div id="chamberName">The Scriptorium</div>
+      <div id="chamberAffix">Affix: Quiet Ink &mdash; learn the atlas</div>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Run status">
+    <div class="hudCell" id="waxCell">
+      <span class="hudLabel">WAX</span>
+      <div id="waxBar"><div id="waxFill"></div><span id="waxText">90s</span></div>
+    </div>
+    <div class="hudCell"><span class="hudLabel">SEALS</span><span id="sealSockets" class="hudValue">&#9675; &#9675;</span></div>
+    <div class="hudCell"><span class="hudLabel">CHARTED</span><span id="chartedVal" class="hudValue">0%</span></div>
+    <div class="hudCell"><span class="hudLabel">STEPS</span><span id="stepsVal" class="hudValue">0</span></div>
+    <div class="hudCell"><span class="hudLabel">TIME</span><span id="timeVal" class="hudValue">0:00</span></div>
+    <div class="hudCell"><span class="hudLabel">SCORE</span><span id="scoreVal" class="hudValue">0</span></div>
+    <div class="hudCell"><span class="hudLabel">GLIDE</span><span id="glidePips" class="hudValue">&#9679;&#9679;&#9679;</span></div>
+  </section>
+
+  <main id="stage">
+    <div id="boardWrap">
+      <canvas id="board" width="760" height="560"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="overlay" class="hidden"></div>
+    </div>
+    <aside id="side">
+      <div class="panel" id="atlasPanel">
+        <h2>Wax Atlas <span id="atlasPct">0% charted</span></h2>
+        <canvas id="atlas" width="300" height="220"></canvas>
+        <p class="legend"><i class="sw amber"></i>charted <i class="sw char"></i>charred dead end
+        <i class="sw seal"></i>seal <i class="sw sentry"></i>sentry <i class="sw flask"></i>flask</p>
+      </div>
+      <div class="panel" id="ledgerPanel">
+        <h2>Wax Ledger</h2>
+        <ul id="ledger"></ul>
+      </div>
+      <div class="panel" id="helpPanel">
+        <h2>How to fly</h2>
+        <p><b>Arrows / WASD</b> flutter &middot; <b>click</b> a cell to pathfind &middot; <b>swipe</b> on touch</p>
+        <p><b>Shift / Space</b> Ember Glide (2 cells, 2s cooldown) &middot; <b>F</b> Flare bearing (-2s wax)
+        &middot; <b>T</b> silver thread home &middot; <b>P</b> pause &middot; <b>R</b> restart &middot; <b>M</b> sound</p>
+        <p>Take every <b class="gold">seal</b> to unbar the green EXIT gate. Dead ends scorch (-4s),
+        dust sentries sting (-8s), wax flasks refill (+12s). Chart the atlas as you go:
+        a fuller atlas is a richer score.</p>
+      </div>
+      <div id="buttons">
+        <button id="btnFlare" type="button">Flare (F)</button>
+        <button id="btnThread" type="button">Thread (T)</button>
+        <button id="btnGlide" type="button">Glide (Shift)</button>
+        <button id="btnPause" type="button">Pause (P)</button>
+        <button id="btnSound" type="button">Sound: on</button>
+        <button id="btnRestart" type="button">Restart (R)</button>
+      </div>
+    </aside>
+  </main>
+  <footer id="colophon">A candle-lit maze atlas &middot; seals unbar the gate &middot; glide the halos &middot; the atlas remembers every scorch</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
